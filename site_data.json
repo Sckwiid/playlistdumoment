@@ -1,0 +1,30 @@
+{
+  "site": {
+    "title": "Mes Playlists Spotify",
+    "description": "Selection de playlists Spotify mises a jour regulierement.",
+    "base_url": "https://playlistdumoment.fr",
+    "language": "fr",
+    "locale": "fr_FR",
+    "theme_color": "#111827",
+    "default_cover_image": ""
+  },
+  "playlists": [
+    {
+      "spotify_playlist_id": "0N7yzzpsxrRChzPggE29tb",
+      "slug": "rap-fr-tendance-2026",
+      "title": "Rap FR Tendance 2026",
+      "description": "Les sons rap fran\u00e7ais du moment : nouveaut\u00e9s, morceaux viraux, trap, drill, rap m\u00e9lodique et artistes qui montent. Playlist mise \u00e0 jour r\u00e9guli\u00e8rement avec les tendances Rap FR 2026.",
+      "spotify_url": "https://open.spotify.com/playlist/0N7yzzpsxrRChzPggE29tb",
+      "embed_src": "https://open.spotify.com/embed/playlist/0N7yzzpsxrRChzPggE29tb?utm_source=generator",
+      "thumbnail_url": "https://mosaic.scdn.co/300/ab67616d00001e0281e87c483fb4f5448e3b5539ab67616d00001e0293db7b33b63de6dc99a131eeab67616d00001e02cf00bf67a35e73a5566ca122ab67616d00001e02e18339fa86707ccf2cd59eab",
+      "keywords": [
+        "rap fr",
+        "tendance",
+        "drill",
+        "trap"
+      ],
+      "updated_at": "2026-05-10T23:21:41+00:00",
+      "created_at": "2026-05-10T23:21:41+00:00"
+    }
+  ]
+}
