@@ -24,30 +24,113 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Mes Playlists Spotify", "url": "https://playlistdumoment.fr/", "inLanguage": "fr", "description": "Selection de playlists Spotify mises a jour regulierement."}, {"@type": "CollectionPage", "name": "Mes Playlists Spotify", "url": "https://playlistdumoment.fr/", "inLanguage": "fr", "description": "Selection de playlists Spotify mises a jour regulierement.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://playlistdumoment.fr/playlists/rap-fr-tendance-2026.html", "name": "Rap FR Tendance 2026"}]}}]}</script>
 </head>
 <body>
-  <header>
+  <header class="hero">
     <div class="wrap">
+      <p class="eyebrow">Playlists Spotify</p>
       <h1>Mes Playlists Spotify</h1>
       <p class="lead">Selection de playlists Spotify mises a jour regulierement.</p>
+      <div class="hero-stats">
+        <span>1 playlist</span>
+        <span>Maj statique SEO</span>
+      </div>
     </div>
   </header>
   <main>
     <div class="wrap">
-      <section class="grid">
-        <article class="card">
-<img class="cover" src="https://mosaic.scdn.co/300/ab67616d00001e0281e87c483fb4f5448e3b5539ab67616d00001e0293db7b33b63de6dc99a131eeab67616d00001e02cf00bf67a35e73a5566ca122ab67616d00001e02e18339fa86707ccf2cd59eab" loading="lazy" alt="Rap FR Tendance 2026">
-<h2><a href="playlists/rap-fr-tendance-2026.html">Rap FR Tendance 2026</a></h2>
-<p>Les sons rap français du moment : nouveautés, morceaux viraux, trap, drill, rap mélodique et artistes qui montent. Playlist mise à jour régulièrement avec les tendances Rap FR 2026.</p>
-<iframe src="https://open.spotify.com/embed/playlist/0N7yzzpsxrRChzPggE29tb?utm_source=generator" loading="lazy" title="Spotify playlist Rap FR Tendance 2026" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<div class="links">
-  <a href="https://open.spotify.com/playlist/0N7yzzpsxrRChzPggE29tb" rel="noopener nofollow" target="_blank">Ouvrir sur Spotify</a>
-  <a href="playlists/rap-fr-tendance-2026.html">Page detail</a>
+      <section class="catalog-controls">
+        <label for="searchBox" class="control-label">Recherche</label>
+        <input id="searchBox" type="search" placeholder="Titre, style, mot-cle..." autocomplete="off">
+        <div class="chips">
+          <button type="button" class="filter-chip active" data-filter="all">Tout</button>
+          <button type="button" class="filter-chip" data-filter="rap fr">rap fr</button>
+        </div>
+      </section>
+      <section class="grid" id="playlistGrid">
+        <article class="card playlist-card" data-category="rap fr" data-search="rap fr tendance 2026 les sons rap français du moment : nouveautés, morceaux viraux, trap, drill, rap mélodique et artistes qui montent. playlist mise à jour régulièrement avec les tendances rap fr 2026. rap fr francais energetique rap fr tendance drill trap">
+<img class="cover" src="https://mosaic.scdn.co/300/ab67616d00001e0281e87c483fb4f5448e3b5539ab67616d00001e0293db7b33b63de6dc99a131eeab67616d00001e02cf00bf67a35e73a5566ca122ab67616d00001e02e18339fa86707ccf2cd59eab" loading="lazy" decoding="async" alt="Rap FR Tendance 2026">
+<div class="card-body">
+  <div class="meta-row"><span class="badge">rap fr</span><span class="badge">francais</span><span class="badge">energetique</span></div>
+  <h2><a href="playlists/rap-fr-tendance-2026.html">Rap FR Tendance 2026</a></h2>
+  <p>Les sons rap français du moment : nouveautés, morceaux viraux, trap, drill, rap mélodique et artistes qui montent. Playlist mise à jour régulièrement avec les...</p>
+  <div class="keywords"><span class="kw">rap fr</span> <span class="kw">tendance</span> <span class="kw">drill</span> <span class="kw">trap</span></div>
+  <div class="links">
+    <a href="https://open.spotify.com/playlist/0N7yzzpsxrRChzPggE29tb" rel="noopener nofollow" target="_blank">Ecouter sur Spotify</a>
+    <a href="playlists/rap-fr-tendance-2026.html">Voir la page</a>
+  </div>
 </div>
 </article>
       </section>
+      <div class="load-wrap">
+        <button type="button" id="loadMoreBtn" class="load-more">Afficher plus</button>
+      </div>
     </div>
   </main>
   <footer>
     <div class="wrap">Site mis a jour le 2026-05-11</div>
   </footer>
+  <script>
+  (() => {
+    const cards = Array.from(document.querySelectorAll('.playlist-card'));
+    const searchBox = document.getElementById('searchBox');
+    const chips = Array.from(document.querySelectorAll('.filter-chip'));
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    if (!cards.length) {
+      if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+      return;
+    }
+
+    const INITIAL_LIMIT = 18;
+    let visibleLimit = INITIAL_LIMIT;
+    let activeFilter = 'all';
+
+    function matches(card) {
+      const q = (searchBox?.value || '').trim().toLowerCase();
+      const cardCategory = card.dataset.category || 'autre';
+      const cardSearch = card.dataset.search || '';
+      const filterOk = activeFilter === 'all' || cardCategory === activeFilter;
+      const textOk = !q || cardSearch.includes(q);
+      return filterOk && textOk;
+    }
+
+    function render() {
+      const matched = cards.filter(matches);
+      let shown = 0;
+      cards.forEach(card => {
+        if (!matched.includes(card)) {
+          card.style.display = 'none';
+          return;
+        }
+        if (shown < visibleLimit) {
+          card.style.display = '';
+          shown += 1;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      if (!loadMoreBtn) return;
+      loadMoreBtn.style.display = matched.length > shown ? '' : 'none';
+      loadMoreBtn.textContent = matched.length > shown ? 'Afficher plus (' + (matched.length - shown) + ')' : 'Tout affiche';
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = (chip.dataset.filter || 'all').toLowerCase();
+        visibleLimit = INITIAL_LIMIT;
+        render();
+      });
+    });
+    searchBox?.addEventListener('input', () => {
+      visibleLimit = INITIAL_LIMIT;
+      render();
+    });
+    loadMoreBtn?.addEventListener('click', () => {
+      visibleLimit += INITIAL_LIMIT;
+      render();
+    });
+    render();
+  })();
+  </script>
 </body>
 </html>
